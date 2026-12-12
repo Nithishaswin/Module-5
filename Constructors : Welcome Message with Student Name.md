@@ -1,19 +1,46 @@
-# # Constructors in Python: Welcome Message with Student Name
+# File Handling in Python: Count Lines Not Starting with 'T'
 
 ## 🎯 Aim
-To write a Python program that creates a **Student** class with a **default constructor** and a method to display a welcome message along with the student’s name provided by the user.
+To write a Python program that counts the number of lines in a text file `story.txt` that do **not** start with the alphabet `'T'`.
 
 ## 🧠 Algorithm
-1. **Get user input**: Accept the student's name from the user.
-2. **Define the class**: Create a class `Student` with a default constructor (`__init__`).
-3. **Default Constructor**: In the constructor, assign the user input (student name) to an instance variable `self.a`.
-4. **Display Message**: Define a method `show` that prints "This is non-parameterized constructor" and a welcome message with the student’s name.
-5. **Execute the Program**: Instantiate the `Student` class and call the `show` method.
+1. Open the file `story.txt` in **read mode**.
+2. Initialize a counter `count` to zero.
+3. Iterate through each line of the file:
+   - Use `startswith('T')` to check whether the line begins with `'T'`.
+   - If the line does **not** start with `'T'`, increment the `count` by 1.
+4. After processing all lines, print the `count` value, which represents the number of lines that do not start with `'T'`.
 
 ## 🧾 Program
 
-Add code here
+```python
+count = 0
 
-## Output
+f = open("story.txt", "r")
+for line in f:
+    if not line.startswith('T'):
+        count += 1
+f.close()
 
-## Result
+print("Number of lines not starting with 'T':", count)
+```
+
+## 📤 Output
+
+Assuming `story.txt` contains:
+
+```text
+The sun rises in the east.
+It sets in the west.
+Time flies fast.
+Birds fly in the sky.
+```
+
+the output is:
+
+```text
+Number of lines not starting with 'T': 2
+```
+
+## ✅ Result
+The Python program to count the lines in `story.txt` that do not start with the letter `'T'` was written and executed successfully.
